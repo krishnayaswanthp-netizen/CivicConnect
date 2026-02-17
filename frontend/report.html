@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicConnect - Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-view="report">
+  <div class="aurora-bg"></div>
+
+  <nav class="navbar">
+    <div class="logo"><i data-lucide="map-pin"></i> CivicConnect</div>
+    <div class="nav-links">
+      <a href="landing.html" class="nav-link">Home</a>
+      <a href="admin.html" class="nav-link">Admin Console</a>
+    </div>
+  </nav>
+
+  <section id="report-page" class="section-view">
+    <div class="glass-panel">
+      <div class="report-header">
+        <button id="report-back-btn" class="report-back-btn" onclick="app.router.go('landing')">
+          <i data-lucide="arrow-left"></i>
+        </button>
+        <h2 class="report-title">New Report</h2>
+        <div class="report-header-spacer"></div>
+      </div>
+
+      <div class="progress-container">
+        <div id="progress-bar"></div>
+      </div>
+
+      <form id="wizard-form">
+        <div class="wizard-step" id="step-1">
+          <h3 class="step-title">Select Department</h3>
+          <p class="text-muted step-subtitle">Which government sector handles this issue?</p>
+          <div class="grid-options">
+            <label class="card-option"><input type="radio" name="sector" value="Roads & Transport" checked><span>Roads & Transport</span></label>
+            <label class="card-option"><input type="radio" name="sector" value="Water & Sewage"><span>Water & Sewage</span></label>
+            <label class="card-option"><input type="radio" name="sector" value="Electricity"><span>Electricity & Power</span></label>
+            <label class="card-option"><input type="radio" name="sector" value="Sanitation"><span>Sanitation & Waste</span></label>
+            <label class="card-option"><input type="radio" name="sector" value="Public Safety"><span>Public Safety</span></label>
+          </div>
+        </div>
+
+        <div class="wizard-step hidden-step" id="step-2">
+          <h3 class="step-title">Describe the Issue</h3>
+          <p class="text-muted step-subtitle">Provide details to help us understand the problem.</p>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="5" placeholder="Describe the issue in detail..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Evidence (Photo)</label>
+            <div class="file-upload-box">
+              <input type="file" name="image" accept="image/*" class="file-input-overlay">
+              <i data-lucide="camera" class="upload-icon"></i>
+              <p class="upload-title">Click to Upload Evidence</p>
+              <p class="text-muted upload-subtitle">Supports JPG, PNG</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-step hidden-step" id="step-3">
+          <h3 class="step-title">Duration & Urgency</h3>
+          <p class="text-muted step-subtitle">How critical is this issue?</p>
+          <div class="form-group">
+            <label>How long has this been an issue?</label>
+            <select name="duration">
+              <option value="Just noticed">Just noticed today</option>
+              <option value="Less than a week">Less than a week</option>
+              <option value="1-4 weeks">1 - 4 Weeks</option>
+              <option value="More than a month">More than a month</option>
+              <option value="Critical Emergency">Immediate / Critical Emergency</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="wizard-step hidden-step" id="step-4">
+          <h3 class="step-title">Location Details</h3>
+          <p class="text-muted step-subtitle">Pinpoint the exact location on the map.</p>
+          <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search area...">
+            <button type="button" id="btn-search" class="btn-glass search-btn"><i data-lucide="search"></i></button>
+          </div>
+          <div id="map-container" class="map-shell"><div id="map" class="map-full"></div></div>
+          <div class="loc-row">
+            <button type="button" id="btn-locate" class="btn-glass locate-btn"><i data-lucide="crosshair"></i> Detect My GPS</button>
+            <small id="location-status" class="location-status">No location locked</small>
+          </div>
+          <input type="hidden" id="lat" name="lat">
+          <input type="hidden" id="lng" name="lng">
+          <div class="form-group">
+            <label>Landmark / Specific Address</label>
+            <input type="text" name="address_text" placeholder="Near metro station..." required>
+          </div>
+        </div>
+
+        <div class="wizard-step hidden-step" id="step-5">
+          <h3 class="step-title">Your Details</h3>
+          <p class="text-muted step-subtitle">Required for official verification & updates.</p>
+          <div class="form-group"><label>Full Name</label><input type="text" name="reporter_name" placeholder="John Doe" required></div>
+          <div class="form-group"><label>Official Email</label><input type="email" name="reporter_email" placeholder="john@civic.com" required></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" name="reporter_phone" placeholder="+91 98765 43210" required></div>
+          <div class="form-group"><label>Region / Ward</label><input type="text" name="region" placeholder="Ward 14" required></div>
+        </div>
+
+        <div class="wizard-step hidden-step" id="step-6">
+          <h3 class="step-title">Review & Submit</h3>
+          <p class="text-muted step-subtitle">Please verify all details before submitting.</p>
+          <div class="review-card">
+            <div class="review-item"><p class="text-muted review-label">SECTOR</p><h4 id="review-sector" class="review-value">...</h4></div>
+            <div class="review-item"><p class="text-muted review-label">ISSUE</p><h4 id="review-desc" class="review-value">...</h4></div>
+            <div class="review-item"><p class="text-muted review-label">DURATION</p><h4 id="review-duration" class="review-value">...</h4></div>
+            <div class="review-item"><p class="text-muted review-label">LOCATION</p><h4 id="review-loc" class="review-value">...</h4></div>
+            <div class="review-item"><p class="text-muted review-label">REPORTED BY</p><h4 id="review-name" class="review-value">...</h4></div>
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" id="prev-btn" class="btn-glass prev-btn">Back</button>
+          <button type="button" id="next-btn" class="btn btn-primary">Next Step</button>
+          <button type="submit" id="submit-btn" class="btn btn-primary">Submit Report <i data-lucide="check-circle" class="submit-icon"></i></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/modules/app-core.js"></script>
+  <script src="js/modules/router.js"></script>
+  <script src="js/modules/map.js"></script>
+  <script src="js/modules/gps.js"></script>
+  <script src="js/modules/search.js"></script>
+  <script src="js/modules/wizard.js"></script>
+  <script src="js/modules/tracker.js"></script>
+  <script src="js/modules/forms.js"></script>
+  <script src="js/modules/admin.js"></script>
+  <script src="js/modules/data.js"></script>
+  <script src="js/modules/bootstrap.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

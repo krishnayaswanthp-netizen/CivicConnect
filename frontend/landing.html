@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicConnect - Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-view="landing">
+  <div class="aurora-bg"></div>
+
+  <nav class="navbar">
+    <div class="logo"><i data-lucide="map-pin"></i> CivicConnect</div>
+    <div class="nav-links">
+      <a href="landing.html" class="nav-link">Home</a>
+      <a href="admin.html" class="nav-link">Admin Console</a>
+    </div>
+  </nav>
+
+  <section id="landing-page" class="section-view">
+    <div class="hero-container">
+      <h1>Building the Future<br><span class="gradient-text-primary">One Report at a Time</span></h1>
+      <p>Empowering citizens to reshape their urban environment instantly. Report issues, track progress, and verify solutions in real-time.</p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="app.router.go('report')">
+          <i data-lucide="zap"></i> Report Issue
+        </button>
+        <button id="btn-track-open" class="btn btn-glass">
+          <i data-lucide="search"></i> Track Ticket
+        </button>
+      </div>
+
+      <div class="stats-container">
+        <div class="stat"><h2>1,240</h2><p>Issues Fixed</p></div>
+        <div class="stat"><h2>24h</h2><p>Avg Response</p></div>
+        <div class="stat"><h2>5k+</h2><p>Citizens</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="track-modal" class="track-modal">
+    <div class="track-modal-card">
+      <button id="btn-track-close" class="track-close-btn">&times;</button>
+      <div class="track-icon-wrap">
+        <i data-lucide="search" class="track-icon"></i>
+      </div>
+      <h2 class="track-title">Track Your Ticket</h2>
+      <p class="track-desc">Enter your unique Ticket ID to view real-time status updates.</p>
+      <div class="track-input-row">
+        <input type="number" id="track-id-input" class="track-id-input" placeholder="Ticket ID (e.g. 15)">
+      </div>
+      <button id="btn-track-search" class="btn btn-primary track-search-btn">Find Ticket</button>
+      <div id="track-result" class="track-result"></div>
+    </div>
+  </div>
+
+  <script src="js/modules/app-core.js"></script>
+  <script src="js/modules/router.js"></script>
+  <script src="js/modules/map.js"></script>
+  <script src="js/modules/gps.js"></script>
+  <script src="js/modules/search.js"></script>
+  <script src="js/modules/wizard.js"></script>
+  <script src="js/modules/tracker.js"></script>
+  <script src="js/modules/forms.js"></script>
+  <script src="js/modules/admin.js"></script>
+  <script src="js/modules/data.js"></script>
+  <script src="js/modules/bootstrap.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicConnect - Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-view="admin">
+  <div class="aurora-bg"></div>
+
+  <nav class="navbar">
+    <div class="logo"><i data-lucide="map-pin"></i> CivicConnect</div>
+    <div class="nav-links">
+      <a href="landing.html" class="nav-link">Home</a>
+      <a href="admin.html" class="nav-link">Admin Console</a>
+    </div>
+  </nav>
+
+  <section id="admin-page" class="section-view">
+    <div class="admin-wrapper">
+      <aside class="admin-sidebar">
+        <div class="sidebar-header"><span class="menu-label">MENU</span></div>
+        <div class="sidebar-menu">
+          <button id="nav-dashboard" class="sidebar-btn active"><i data-lucide="layout-grid"></i> Dashboard</button>
+          <button id="nav-map" class="sidebar-btn"><i data-lucide="map"></i> Live Map</button>
+          <button id="nav-community" class="sidebar-btn"><i data-lucide="users"></i> Community</button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <div class="admin-header">
+          <h2 class="page-title">City Overview</h2>
+          <div class="kpi-group">
+            <div class="kpi-card kpi-purple"><small>OPEN</small><div id="stat-open" class="kpi-value">0</div></div>
+            <div class="kpi-card kpi-blue"><small>IN PROGRESS</small><div id="stat-progress" class="kpi-value">0</div></div>
+            <div class="kpi-card kpi-green"><small>RESOLVED</small><div id="stat-resolved" class="kpi-value">0</div></div>
+          </div>
+        </div>
+
+        <div id="view-dashboard" class="dashboard-grid">
+          <div class="dash-col"><div class="dash-col-header dash-col-header-pending">PENDING REVIEW</div><div id="col-pending" class="dash-col-body"></div></div>
+          <div class="dash-col"><div class="dash-col-header dash-col-header-progress">IN PROGRESS</div><div id="col-progress" class="dash-col-body"></div></div>
+          <div class="dash-col"><div class="dash-col-header dash-col-header-resolved">RESOLVED</div><div id="col-resolved" class="dash-col-body"></div></div>
+        </div>
+
+        <div id="view-map" class="map-container hidden-view"><div id="admin-map"></div></div>
+      </main>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/modules/app-core.js"></script>
+  <script src="js/modules/router.js"></script>
+  <script src="js/modules/map.js"></script>
+  <script src="js/modules/gps.js"></script>
+  <script src="js/modules/search.js"></script>
+  <script src="js/modules/wizard.js"></script>
+  <script src="js/modules/tracker.js"></script>
+  <script src="js/modules/forms.js"></script>
+  <script src="js/modules/admin.js"></script>
+  <script src="js/modules/data.js"></script>
+  <script src="js/modules/bootstrap.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

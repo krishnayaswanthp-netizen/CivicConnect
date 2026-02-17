@@ -1,0 +1,314 @@
+.glass-panel {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 3rem;
+    background: linear-gradient(160deg, rgba(17, 33, 56, 0.78), rgba(9, 19, 33, 0.78));
+    backdrop-filter: blur(22px) saturate(125%);
+    border: var(--border-glass);
+    border-radius: 30px;
+    box-shadow:
+        var(--shadow-glass),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+#report-back-btn.report-back-btn {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, rgba(14, 165, 164, 0.28), rgba(249, 115, 22, 0.22));
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+        0 8px 20px rgba(14, 165, 164, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+}
+
+#report-back-btn.report-back-btn i {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.25s ease;
+    color: #ecfeff;
+}
+
+#report-back-btn.report-back-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    border-color: rgba(255, 255, 255, 0.42);
+    box-shadow:
+        0 14px 28px rgba(14, 165, 164, 0.32),
+        0 4px 16px rgba(249, 115, 22, 0.22);
+}
+
+#report-back-btn.report-back-btn:hover i {
+    transform: translateX(-2px);
+}
+
+#report-back-btn.report-back-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.report-title {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.report-header-spacer {
+    width: 40px;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-left: 4px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    background: rgba(6, 14, 25, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 1.2rem;
+    border-radius: 16px;
+    color: white;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(6, 14, 25, 0.62);
+    box-shadow: 0 0 0 4px rgba(14, 165, 164, 0.14);
+}
+
+.progress-container {
+    background: rgba(255, 255, 255, 0.05) !important;
+    height: 6px !important;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 16%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary)) !important;
+    box-shadow: 0 0 10px var(--primary);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-title {
+    margin-bottom: 0.5rem;
+}
+
+.step-subtitle {
+    margin-bottom: 2rem;
+}
+
+.grid-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.card-option {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-option:hover {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+    transform: scale(1.01) translateY(-2px);
+}
+
+.card-option input[type='radio'] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
+    background: transparent;
+    border: 1px solid white;
+    margin: 0;
+}
+
+.card-option span {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+#suggestions-list {
+    background: #10213a;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 5px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+#suggestions-list div {
+    padding: 1rem !important;
+    background: transparent !important;
+    color: #cbd5e1 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    transition: background 0.2s;
+}
+
+#suggestions-list div:hover {
+    background: var(--primary-glow) !important;
+    color: white !important;
+}
+
+#map-container,
+.review-card,
+.file-upload-box {
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
+}
+
+.file-upload-box {
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    padding: 3rem;
+    text-align: center;
+    border-radius: 20px;
+    position: relative;
+    transition: 0.3s background;
+}
+
+.file-input-overlay {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.upload-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.upload-title {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.upload-subtitle {
+    font-size: 0.8rem;
+}
+
+.search-box {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.search-btn {
+    padding: 0.8rem 1.2rem;
+}
+
+.map-shell {
+    height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 1rem;
+}
+
+.map-full {
+    height: 100%;
+    width: 100%;
+}
+
+.loc-row {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.locate-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.location-status {
+    color: var(--text-muted);
+}
+
+.review-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.review-item {
+    margin-bottom: 1rem;
+}
+
+.review-item:last-child {
+    margin-bottom: 0;
+}
+
+.review-label {
+    font-size: 0.85rem;
+    margin-bottom: 0.2rem;
+}
+
+.review-value {
+    margin: 0;
+}
+
+.wizard-nav {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.prev-btn {
+    visibility: hidden;
+    padding: 0.8rem 2rem;
+}
+
+.submit-icon {
+    width: 18px;
+}
+
+@media (max-width: 768px) {
+    .glass-panel {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+}
